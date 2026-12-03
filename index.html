@@ -1,127 +1,323 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I AM - Bumper Video</title>
-    <style>
-        :root {
-            --bg-color: #0a0a0a;
-            --text-main: #f5f5f7;
-            --text-muted: #a1a1a6;
-            --accent: #2997ff;
-            --accent-hover: #0071e3;
-            --card-bg: #1c1c1e;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE CENTER — Free Bumper Video for Churches | UFBC Youth</title>
+<meta name="description" content="Free cinematic bumper videos for churches and ministries. Made by the UFBC Youth Ministry. Help send our teens to Camp 2027.">
+<meta property="og:title" content="THE CENTER — Free Bumper Video for Churches">
+<meta property="og:description" content="Free download for any church. Help send our youth to Camp 2027.">
+<style>
+  :root {
+    --bg: #08080a;
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --dim: #6e6e73;
+    --card: #141416;
+    --line: #26262a;
+    --gold: #f5c451;
+    --gold-hover: #ffd772;
+    --green: #2fd17a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.5;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            text-align: center;
-        }
+  /* ---------- Hero ---------- */
+  header { text-align: center; padding: 48px 0 28px; }
+  .hands { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto 26px; opacity: .92; }
+  .btn-dl:disabled { opacity: .45; cursor: default; }
+  .wordmark {
+    display: inline-block; font-weight: 900; font-size: 1.05rem; letter-spacing: 6px;
+    padding: 8px 14px 8px 20px; border: 1.5px solid #f5f5f7; border-radius: 4px; margin-bottom: 14px;
+  }
+  .wordmark span { color: var(--gold); }
+  .location {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    color: var(--muted); font-size: .85rem; text-decoration: none; margin: 0 0 30px;
+  }
+  .location:hover { color: var(--text); }
+  .eyebrow { color: var(--gold); font-size: .78rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px; }
+  h1 { font-size: clamp(2.4rem, 8vw, 3.6rem); letter-spacing: 4px; margin: 0 0 10px; font-weight: 800; }
+  .lead { color: var(--muted); font-size: 1.08rem; margin: 0 auto; max-width: 520px; }
 
-        .container {
-            max-width: 600px;
-            padding: 40px 20px;
-        }
+  /* ---------- Camp goal ---------- */
+  .camp {
+    margin: 30px 0 34px; padding: 24px; border-radius: 18px;
+    background: linear-gradient(160deg, #1d1a10 0%, #141416 60%);
+    border: 1px solid #3a3320;
+  }
+  .camp h2 { margin: 0 0 8px; font-size: 1.35rem; }
+  .camp p { margin: 0 0 14px; color: #d6d6db; }
+  .goal-row { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; margin-bottom: 8px; }
+  .goal-row .amount { font-size: 1.6rem; color: var(--gold); }
+  .goal-row .label { color: var(--muted); font-weight: 500; font-size: .9rem; }
+  .thermo-frame { width: 100%; height: 150px; border: 0; border-radius: 12px; display: block; background: transparent; }
 
-        .logo {
-            max-width: 140px; 
-            height: auto;
-            margin-bottom: 25px;
-        }
+  /* ---------- Video cards ---------- */
+  .video-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 20px; }
+  .video-card.featured { border-color: #3a3320; }
+  .tag { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: 1.5px; color: #111; background: var(--gold); border-radius: 999px; padding: 3px 10px; margin-bottom: 10px; }
+  .video-card h3 { margin: 0 0 4px; font-size: 1.5rem; letter-spacing: 1px; }
+  .video-card .desc { color: var(--muted); margin: 0 0 16px; font-size: .95rem; }
+  .preview { width: 100%; aspect-ratio: 16/9; border-radius: 12px; background: #000; margin-bottom: 16px; display: block; }
+  .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .dl-grid { grid-template-columns: 1fr; } }
 
-        h1 {
-            font-size: 2.5rem;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 15px 18px; border-radius: 12px; border: 0;
+    font: inherit; font-weight: 650; font-size: 1rem; cursor: pointer; text-decoration: none; text-align: center;
+    transition: background .2s, transform .15s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn small { display: block; font-weight: 500; opacity: .7; font-size: .78rem; }
+  .btn-dl { background: #2a2a2e; color: #fff; border: 1px solid #3a3a3f; flex-direction: column; gap: 2px; }
+  .btn-dl:hover { background: #36363b; }
+  .btn-gold { background: var(--gold); color: #111; font-size: 1.08rem; padding: 17px 18px; }
+  .btn-gold:hover { background: var(--gold-hover); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid #3a3a3f; }
+  .btn-ghost:hover { background: #1f1f22; }
 
-        p.subtitle {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 40px;
-        }
+  footer { text-align: center; color: var(--dim); font-size: .85rem; padding: 30px 0 50px; }
 
-        .message-box {
-            background-color: var(--card-bg);
-            padding: 25px;
-            border-radius: 12px;
-            margin-bottom: 40px;
-            font-size: 0.95rem;
-            line-height: 1.5;
-            color: #d1d1d6;
-            text-align: left;
-        }
-
-        .buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 16px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary {
-            background-color: var(--accent);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--accent-hover);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background-color: #333336;
-            color: white;
-            border: 1px solid #48484a;
-        }
-
-        .btn-secondary:hover {
-            background-color: #48484a;
-        }
-    </style>
+  /* ---------- Modal ---------- */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: #121214; border: 1px solid var(--line); border-radius: 20px;
+    width: 100%; max-width: 480px; max-height: calc(100vh - 28px); overflow-y: auto;
+    padding: 28px 24px 22px; position: relative; text-align: center;
+    animation: pop .25s ease-out;
+  }
+  .modal.wide { max-width: 560px; }
+  @keyframes pop { from { transform: translateY(10px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+  .close { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border-radius: 50%; background: #222226; border: 0; color: var(--muted); font-size: 1.3rem; cursor: pointer; }
+  .close:hover { color: #fff; }
+  .modal .emoji { font-size: 2.3rem; margin-bottom: 4px; }
+  .modal h4 { margin: 0 0 10px; font-size: 1.45rem; }
+  .modal p { color: #d1d1d6; margin: 0 0 12px; font-size: .97rem; }
+  .modal .goal-pill { display: inline-block; background: #2a2414; color: var(--gold); border: 1px solid #4a3f1f; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .9rem; margin: 2px 0 16px; }
+  .impact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 18px; }
+  .impact div { background: #1b1b1e; border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; }
+  .impact b { display: block; color: var(--gold); font-size: 1.15rem; }
+  .impact span { color: var(--muted); font-size: .76rem; line-height: 1.3; display: block; margin-top: 2px; }
+  .skip { display: inline-block; margin-top: 14px; background: none; border: 0; color: var(--dim); font: inherit; font-size: .86rem; text-decoration: underline; cursor: pointer; }
+  .skip:hover { color: var(--text); }
+  .zeffy-frame { width: 100%; height: 620px; border: 0; border-radius: 12px; background: #000; display: block; margin-bottom: 14px; }
+  .step { display: none; }
+  .step.active { display: block; }
+  .note { color: var(--dim); font-size: .8rem; margin-top: 10px; }
+</style>
 </head>
 <body>
 
-    <div class="container">
-        
-        <img src="mainlogo.png" alt="Logo" class="logo">
-        
-        <h1>"I AM"</h1>
-        <p class="subtitle">Cinematic Bumper Video for Ministries</p>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="" class="hands">
+    <div class="wordmark">UFBC <span>YOUTH</span></div>
+    <a class="location" href="https://maps.app.goo.gl/zxD9cthgCKkiC5378" target="_blank" rel="noopener">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      Upstate Family Baptist Church · South Carolina
+    </a>
+    <p class="eyebrow">Free for every church</p>
+    <h1>THE CENTER</h1>
+    <p class="lead">A cinematic bumper video for your church service. Download it free, in 16:9 for your screens and 9:16 for socials.</p>
+  </header>
 
-        <div class="message-box">
-            <p><strong>Hi everyone!</strong> We've decided to give the high-quality files of this video away for <strong>free</strong> to any church or ministry that wants to use it.</p>
-            <p>If this video blesses your ministry and you have the ability to support our work, any voluntary donation will go directly to the <strong>Upstate Family Baptist Church Youth Ministry</strong>. Thank you for the massive support!</p>
-        </div>
+  <!-- Videos are rendered from VIDEOS in the script below -->
+  <section id="videos"></section>
 
-        <div class="buttons">
-            <a href="https://buy.stripe.com/eVq3cxej76tc543eU91sQ07" class="btn btn-primary" target="_blank">Support Our Youth Ministry</a>
-            
-            <a href="https://www.dropbox.com/scl/fi/3zg7nrrj2of6ksr6l5yaf/final-16-9.mp4?rlkey=jqbzz252bm3g40lqlo47vugi2&st=ujmqjd0s&dl=0" class="btn btn-secondary" target="_blank">Download 16:9 Version (Screens)</a>
-            
-            <a href="https://www.dropbox.com/scl/fi/40hler4a420l2jec5usq5/final-9-16.mp4?rlkey=fgv264g0nuzhgmp3yzyulkrsy&st=mnbpzy2k&dl=0" class="btn btn-secondary" target="_blank">Download 9:16 Version (Socials)</a>
-        </div>
+  <!-- Camp goal -->
+  <section class="camp" id="camp">
+    <h2>⛺ Help us take our youth to Camp 2027</h2>
+    <p>Not every teen in our youth group can afford to go to camp. We want every one of them to be there, and we want it to be a week they never forget. If one of our videos blesses your church, please consider giving toward it.</p>
+    <div class="goal-row"><span class="label">Our goal</span><span class="amount" id="goal-amount">$5,000</span></div>
+    <div id="thermo-slot"></div>
+    <button class="btn btn-gold" data-give>Give to Camp 2027 ❤️</button>
+  </section>
+
+  <footer>
+    Free for church &amp; ministry use. Please don't resell these files.<br>
+    Upstate Family Baptist Church — Youth Ministry
+  </footer>
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+  <div class="modal" id="modal">
+    <button class="close" id="close" aria-label="Close">&times;</button>
+
+    <!-- Step 1: the ask -->
+    <div class="step" id="step-ask">
+      <div class="emoji">🙏</div>
+      <h4 id="ask-title">Before you download…</h4>
+      <p>This video is <strong>free</strong> and always will be. Our youth volunteers made it, and we're raising money so every teen in our youth group can go to <strong>Camp 2027</strong>, including the ones who can't afford it.</p>
+      <div class="goal-pill" data-goal-text>Goal: $5,000 for camp</div>
+      <div class="impact">
+        <div><b>$10</b><span>helps with a camper's snacks &amp; supplies</span></div>
+        <div><b>$50</b><span>covers part of one teen's camp fee</span></div>
+        <div><b>$100+</b><span>helps send a teen who couldn't go otherwise</span></div>
+      </div>
+      <p><strong>If your church uses this video, would you give something back?</strong></p>
+      <button class="btn btn-gold" id="to-give">Give &amp; Download ❤️</button>
+      <button class="skip" id="skip">No thanks, just download</button>
     </div>
 
+    <!-- Step 2: Zeffy form inside the page -->
+    <div class="step" id="step-give">
+      <h4>Thank you for giving! ❤️</h4>
+      <p>Every gift goes to Camp 2027.</p>
+      <div id="zeffy-slot"></div>
+      <button class="btn btn-ghost" id="after-give">Done, take me to my download →</button>
+    </div>
+
+    <!-- Step 3: download -->
+    <div class="step" id="step-download">
+      <div class="emoji">🎬</div>
+      <h4>Your download is ready</h4>
+      <p id="thanks-line">God bless you and your ministry!</p>
+      <a href="#" class="btn btn-gold" id="final-download" target="_blank" rel="noopener">Download</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ================== EDIT HERE ==================
+  // 1) Your Zeffy donation form link (the regular "share" link from Zeffy)
+  const ZEFFY_FORM_URL = "https://www.zeffy.com/en-US/donation-form/send-our-youth-to-camp--2027";
+  // 2) Optional: Zeffy thermometer embed link (Zeffy → "Embed on your website" → thermometer). Leave "" if you don't have one.
+  const ZEFFY_THERMOMETER_URL = "";
+  // 3) Camp goal text
+  const GOAL_TEXT = "$5,000";
+
+  // Videos. Use Dropbox links ending in dl=1 so the file downloads directly.
+  const VIDEOS = [
+    {
+      title: "THE CENTER",
+      tag: "NEW",
+      featured: true,
+      desc: "Cinematic bumper video",
+      preview: "", // optional: link to a small preview .mp4
+      files: [
+        { label: "16:9 Version", sub: "For screens", url: "https://www.dropbox.com/scl/fi/j5rahjpuykgnmlqyodg2n/THE-CENTER-16.9.mp4?rlkey=8w2tlg51atq38w4haogdg78er&st=w87mtr1f&dl=1" },
+        { label: "9:16 Version", sub: "For socials", url: "https://www.dropbox.com/scl/fi/7ecxlobhkxnxulk2w97ui/THE-CENTER-9.16.mp4?rlkey=p0lgnxc7ffpzgnttr9qagnabp&st=bk9n0196&dl=1" },
+      ],
+    },
+    {
+      title: "“I AM”",
+      tag: "",
+      desc: "Cinematic bumper video",
+      preview: "",
+      files: [
+        { label: "16:9 Version", sub: "For screens", url: "https://www.dropbox.com/scl/fi/3zg7nrrj2of6ksr6l5yaf/final-16-9.mp4?rlkey=jqbzz252bm3g40lqlo47vugi2&st=ujmqjd0s&dl=1" },
+        { label: "9:16 Version", sub: "For socials", url: "https://www.dropbox.com/scl/fi/40hler4a420l2jec5usq5/final-9-16.mp4?rlkey=fgv264g0nuzhgmp3yzyulkrsy&st=mnbpzy2k&dl=1" },
+      ],
+    },
+  ];
+  // ===============================================
+
+  const $ = id => document.getElementById(id);
+
+  // Zeffy embed link: /donation-form/xxx  ->  /embed/donation-form/xxx
+  const zeffyReady = ZEFFY_FORM_URL.startsWith("http");
+  const zeffyEmbed = zeffyReady
+    ? ZEFFY_FORM_URL.replace(/zeffy\.com\/([a-z-]+\/)?(donation-form|ticketing|peer-to-peer)\//i, "zeffy.com/embed/$2/")
+    : "";
+
+  // Goal text
+  $("goal-amount").textContent = GOAL_TEXT;
+  document.querySelectorAll("[data-goal-text]").forEach(el => el.textContent = `Goal: ${GOAL_TEXT} for camp`);
+
+  // Live thermometer (only if provided)
+  if (ZEFFY_THERMOMETER_URL) {
+    $("thermo-slot").innerHTML = `<iframe class="thermo-frame" title="Camp 2027 progress" src="${ZEFFY_THERMOMETER_URL}" loading="lazy"></iframe>`;
+  }
+
+  // Render video cards
+  VIDEOS.forEach(v => {
+    const card = document.createElement("article");
+    card.className = "video-card" + (v.featured ? " featured" : "");
+    card.innerHTML =
+      (v.tag ? `<span class="tag">${v.tag}</span>` : "") +
+      `<h3>${v.title}</h3><p class="desc">${v.desc}</p>` +
+      (v.preview ? `<video class="preview" src="${v.preview}" controls muted playsinline preload="metadata"></video>` : "") +
+      `<div class="dl-grid"></div>`;
+    const grid = card.querySelector(".dl-grid");
+    v.files.forEach(f => {
+      const b = document.createElement("button");
+      b.className = "btn btn-dl";
+      if (!f.url.startsWith("http")) {
+        b.disabled = true;
+        b.innerHTML = `${f.label}<small>Coming soon</small>`;
+        grid.appendChild(b);
+        return;
+      }
+      b.innerHTML = `⬇ ${f.label}<small>${f.sub}</small>`;
+      b.onclick = () => openAsk(f.url, `${v.title.replace(/[“”"]/g, "")} · ${f.label}`);
+      grid.appendChild(b);
+    });
+    $("videos").appendChild(card);
+  });
+
+  // Modal logic
+  const overlay = $("overlay"), modal = $("modal");
+  let pending = null; // { url, label } or null when giving without a download
+
+  function show(id) {
+    ["step-ask", "step-give", "step-download"].forEach(s => $(s).classList.toggle("active", s === id));
+    modal.classList.toggle("wide", id === "step-give");
+    modal.scrollTop = 0;
+  }
+  function open(id) { show(id); overlay.classList.add("open"); document.body.style.overflow = "hidden"; }
+  function closeModal() { overlay.classList.remove("open"); document.body.style.overflow = ""; }
+
+  function openAsk(url, label) { pending = { url, label }; open("step-ask"); }
+
+  function openGive() {
+    if (!zeffyReady) { alert("Donation link is not set up yet."); return; }
+    // On small phones an iframe is cramped: open Zeffy in a new tab instead
+    if (window.innerWidth < 380) {
+      window.open(ZEFFY_FORM_URL, "_blank", "noopener");
+      pending ? showDownload(true) : closeModal();
+      return;
+    }
+    if (!$("zeffy-slot").firstChild) {
+      $("zeffy-slot").innerHTML =
+        `<iframe class="zeffy-frame" title="Donate to Camp 2027" src="${zeffyEmbed}" allowpaymentrequest allowtransparency="true"></iframe>
+         <p class="note">Form not loading? <a href="${ZEFFY_FORM_URL}" target="_blank" rel="noopener">Open it in a new tab</a></p>`;
+    }
+    $("after-give").textContent = pending ? "Done, take me to my download →" : "Close";
+    open("step-give");
+  }
+
+  function showDownload(gave) {
+    if (!pending) { closeModal(); return; }
+    $("final-download").href = pending.url;
+    $("final-download").textContent = `⬇ Download ${pending.label}`;
+    $("thanks-line").textContent = gave
+      ? "Thank you for supporting our youth! God bless you and your ministry."
+      : "God bless you and your ministry! If you'd like to give later, the camp link is at the bottom of the page.";
+    show("step-download");
+  }
+
+  $("to-give").onclick = openGive;
+  $("after-give").onclick = () => showDownload(true);
+  $("skip").onclick = () => showDownload(false);
+  document.querySelectorAll("[data-give]").forEach(b => b.onclick = () => { pending = null; openGive(); });
+
+  $("close").onclick = closeModal;
+  overlay.onclick = e => { if (e.target === overlay) closeModal(); };
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+</script>
 </body>
 </html>
